@@ -1,0 +1,10 @@
+services:
+  aml-ui:
+    build: .
+    image: aml-ui:latest
+    container_name: aml-ui
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env          # chứa MYSQL_* — KHÔNG commit (xem .env.example)
+    restart: unless-stopped
